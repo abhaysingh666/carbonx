@@ -1,0 +1,13 @@
+# Use with docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  backend:
+    volumes:
+      - ./backend:/app
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+  frontend:
+    build:
+      target: builder
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+    command: ["npm", "run", "dev"]
